@@ -1,0 +1,42 @@
+managed implementation in class ZBP_ASSET unique;
+strict ( 2 );
+
+define behavior for ZI_EmployeeAsset alias Asset
+persistent table zasset_hdr
+lock master
+etag master ChangedAt
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) AssignmentId;
+  field ( readonly ) Status, ChangedAt;
+  determination setInitial on modify { create; }
+  validation validateData on save { create; update; }
+  action returnAsset result [1] $self;
+  association _Movements { create; }
+  mapping for zasset_hdr {
+    AssignmentId = id;
+    EmployeeRef = employee_ref;
+    AssetTag = asset_tag;
+    Status = status;
+    ChangedAt = changed_at;
+  }
+}
+
+define behavior for ZI_AssetMovement alias Movement
+persistent table zasset_move
+lock dependent by _Assignment
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) MovementId;
+  field ( readonly ) AssignmentId;
+  association _Assignment;
+  mapping for zasset_move {
+    MovementId = movement_id;
+    AssignmentId = assignment_id;
+    MovementType = movement_type;
+    MovementDate = movement_date;
+  }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Employee Asset Management service'
+define service ZUI_EmployeeAsset {
+  expose ZI_EmployeeAsset as Asset;
+}

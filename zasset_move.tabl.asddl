@@ -1,0 +1,11 @@
+@EndUserText.label: 'Asset movement history'
+@AbapCatalog.tableCategory: #TRANSPARENT
+@AbapCatalog.deliveryClass: #A
+@AbapCatalog.dataMaintenance: #RESTRICTED
+define table zasset_move {
+  key client : abap.clnt not null;
+  key movement_id : abap.raw(16) not null;
+  assignment_id : abap.raw(16);
+  movement_type : abap.char(1);
+  movement_date : abap.dats;
+}

@@ -1,0 +1,12 @@
+@EndUserText.label : 'Portfolio Employee Asset Management'
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zasset_hdr {
+  key client : abap.clnt not null;
+  key id : abap.raw(16) not null;
+  employee_ref : abap.char(20);
+  asset_tag : abap.char(20);
+  status : abap.char(1);
+  changed_at : abap.dec(21,7);
+}

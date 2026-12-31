@@ -1,0 +1,9 @@
+@EndUserText.label: 'Asset catalogue'
+@AbapCatalog.tableCategory: #TRANSPARENT
+@AbapCatalog.deliveryClass: #A
+@AbapCatalog.dataMaintenance: #RESTRICTED
+define table zasset_cat {
+  key client : abap.clnt not null;
+  key asset_tag : abap.char(20) not null;
+  description : abap.char(80);
+}
